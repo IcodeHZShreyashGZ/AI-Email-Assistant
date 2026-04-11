@@ -554,10 +554,8 @@ export default function EmailDashboard() {
                 </div>
               </div>
 
-              {/* Preserved body styling, just made cleaner */}
-              <div className="text-slate-300 leading-relaxed whitespace-pre-wrap text-lg">
-                {selectedEmail.body}
-              </div>
+              {/* Processed and Formatted Email Body */}
+              <EmailFormatter content={selectedEmail.body} />
             </>
           )}
         </div>
