@@ -115,6 +115,60 @@ const LogoutIcon = () => (
     />
   </svg>
 );
+// --- CUSTOM EMAIL FORMATTER COMPONENT ---
+const EmailFormatter = ({ content }) => {
+  if (!content) return null;
+
+  // 1. Clean up excessive newlines (turns 3+ line breaks into just 2)
+  const cleanContent = content.replace(/\n{3,}/g, "\n\n");
+
+  // 2. Split the email into distinct paragraphs
+  const paragraphs = cleanContent.split("\n\n");
+
+  // 3. Regex to detect URLs
+  const urlRegex = /(https?:\/\/[^\s]+)/g;
+
+  return (
+    <div className="space-y-5 text-slate-300 leading-relaxed text-lg">
+      {paragraphs.map((para, i) => {
+        // If the paragraph is a reply/quote, style it differently
+        if (para.trim().startsWith(">")) {
+          return (
+            <blockquote
+              key={i}
+              className="border-l-4 border-indigo-500 pl-4 italic text-slate-400 bg-slate-800/30 py-3 pr-4 rounded-r-lg"
+            >
+              {para.replace(/^>\s*/g, "")}
+            </blockquote>
+          );
+        }
+
+        // Split paragraph by URLs to make them clickable
+        const parts = para.split(urlRegex);
+
+        return (
+          <p key={i} className="whitespace-pre-wrap">
+            {parts.map((part, j) =>
+              urlRegex.test(part) ? (
+                <a
+                  key={j}
+                  href={part}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-indigo-400 hover:text-indigo-300 underline decoration-indigo-500/30 underline-offset-4 transition-colors"
+                >
+                  {part}
+                </a>
+              ) : (
+                part
+              ),
+            )}
+          </p>
+        );
+      })}
+    </div>
+  );
+};
 
 export default function EmailDashboard() {
   const { data: session, status } = useSession();
