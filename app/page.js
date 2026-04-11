@@ -299,7 +299,7 @@ export default function EmailDashboard() {
 
     try {
       const response = await fetch(
-        "https://ai-email-engine.onrender.com/classify-email",
+        `${process.env.NEXT_PUBLIC_API_URL}/classify-email`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
